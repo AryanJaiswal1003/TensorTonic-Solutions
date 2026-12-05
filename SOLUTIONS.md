@@ -6,36 +6,36 @@
 
 ### Linear Algebra (8)
 
-| Problem | Difficulty | Code |
-| --- | --- | --- |
-| [Implement Cosine Similarity](https://www.tensortonic.com/problems/cosine-similarity) | Easy | [Python](./cosine-similarity/cosine-similarity.py) |
-| [Implement Dot Product](https://www.tensortonic.com/problems/dot-product) | Easy | [Python](./dot-product/dot-product.py) |
-| [Matrix Transpose](https://www.tensortonic.com/problems/matrix-transpose) | Easy | [Python](./matrix-transpose/matrix-transpose.py) |
-| [Vector Norms](https://www.tensortonic.com/problems/la-vector-norms) | Easy | [Python](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.py) |
-| [Calculate Eigenvalues of a Matrix](https://www.tensortonic.com/problems/eigenvalues) | Medium | [Python](./eigenvalues/eigenvalues.py) |
-| [Implement Matrix Normalization](https://www.tensortonic.com/problems/matrix-normalization) | Medium | [Python](./matrix-normalization/matrix-normalization.py) |
-| [Matrix Inverse](https://www.tensortonic.com/problems/matrix-inverse) | Medium | [Python](./matrix-inverse/matrix-inverse.py) |
-| [PCA Projection](https://www.tensortonic.com/problems/pca-projection) | Hard | [Python](./pca-projection/pca-projection.py) |
+| Problem | Difficulty | Code | Notes |
+| --- | --- | --- | --- |
+| [Implement Cosine Similarity](https://www.tensortonic.com/problems/cosine-similarity) | Easy | [Python](./cosine-similarity/cosine-similarity.py) | [Notes](./cosine-similarity/cosine-similarity.notes.md) |
+| [Implement Dot Product](https://www.tensortonic.com/problems/dot-product) | Easy | [Python](./dot-product/dot-product.py) | [Notes](./dot-product/dot-product.notes.md) |
+| [Matrix Transpose](https://www.tensortonic.com/problems/matrix-transpose) | Easy | [Python](./matrix-transpose/matrix-transpose.py) | [Notes](./matrix-transpose/matrix-transpose.notes.md) |
+| [Vector Norms](https://www.tensortonic.com/problems/la-vector-norms) | Easy | [Python](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.py) | [Notes](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.notes.md) |
+| [Calculate Eigenvalues of a Matrix](https://www.tensortonic.com/problems/eigenvalues) | Medium | [Python](./eigenvalues/eigenvalues.py) | [Notes](./eigenvalues/eigenvalues.notes.md) |
+| [Implement Matrix Normalization](https://www.tensortonic.com/problems/matrix-normalization) | Medium | [Python](./matrix-normalization/matrix-normalization.py) | [Notes](./matrix-normalization/matrix-normalization.notes.md) |
+| [Matrix Inverse](https://www.tensortonic.com/problems/matrix-inverse) | Medium | [Python](./matrix-inverse/matrix-inverse.py) | [Notes](./matrix-inverse/matrix-inverse.notes.md) |
+| [PCA Projection](https://www.tensortonic.com/problems/pca-projection) | Hard | [Python](./pca-projection/pca-projection.py) | [Notes](./pca-projection/pca-projection.notes.md) |
 
 ### Probability &amp; Statistics (10)
 
-| Problem | Difficulty | Code |
-| --- | --- | --- |
-| [Bernoulli Probability Mass Function &amp; Moments](https://www.tensortonic.com/problems/bernoulli-pmf) | Easy | [Python](./bernoulli-pmf/bernoulli-pmf.py) |
-| [Binomial Probability Mass Function](https://www.tensortonic.com/problems/binomial-pmf-cdf) | Easy | [Python](./binomial-pmf-cdf/binomial-pmf-cdf.py) |
-| [Compute Covariance Matrix](https://www.tensortonic.com/problems/covariance-matrix) | Easy | [Python](./covariance-matrix/covariance-matrix.py) |
-| [Expected Value (Discrete Distribution)](https://www.tensortonic.com/problems/expected-value-discrete) | Easy | [Python](./expected-value-discrete/expected-value-discrete.py) |
-| [Mean, Median, Mode](https://www.tensortonic.com/problems/mean-median-mode) | Easy | [Python](./mean-median-mode/mean-median-mode.py) |
-| [Sample Variance &amp; Standard Deviation](https://www.tensortonic.com/problems/sample-var-std) | Easy | [Python](./sample-var-std/sample-var-std.py) |
-| [Bootstrap Mean &amp; Confidence Interval](https://www.tensortonic.com/problems/bootstrap-mean) | Medium | [Python](./bootstrap-mean/bootstrap-mean.py) |
-| [Compute Pearson Correlation Matrix](https://www.tensortonic.com/problems/pearson-correlation) | Medium | [Python](./pearson-correlation/pearson-correlation.py) |
-| [One-Sample t-Test](https://www.tensortonic.com/problems/t-test-one-sample) | Medium | [Python](./t-test-one-sample/t-test-one-sample.py) |
-| [Poisson Probability Mass Function &amp; Cumulative Distribution Function](https://www.tensortonic.com/problems/poisson-pmf-cdf) | Medium | [Python](./poisson-pmf-cdf/poisson-pmf-cdf.py) |
+| Problem | Difficulty | Code | Notes |
+| --- | --- | --- | --- |
+| [Bernoulli Probability Mass Function &amp; Moments](https://www.tensortonic.com/problems/bernoulli-pmf) | Easy | [Python](./bernoulli-pmf/bernoulli-pmf.py) | [Notes](./bernoulli-pmf/bernoulli-pmf.notes.md) |
+| [Binomial Probability Mass Function](https://www.tensortonic.com/problems/binomial-pmf-cdf) | Easy | [Python](./binomial-pmf-cdf/binomial-pmf-cdf.py) | [Notes](./binomial-pmf-cdf/binomial-pmf-cdf.notes.md) |
+| [Compute Covariance Matrix](https://www.tensortonic.com/problems/covariance-matrix) | Easy | [Python](./covariance-matrix/covariance-matrix.py) | [Notes](./covariance-matrix/covariance-matrix.notes.md) |
+| [Expected Value (Discrete Distribution)](https://www.tensortonic.com/problems/expected-value-discrete) | Easy | [Python](./expected-value-discrete/expected-value-discrete.py) | [Notes](./expected-value-discrete/expected-value-discrete.notes.md) |
+| [Mean, Median, Mode](https://www.tensortonic.com/problems/mean-median-mode) | Easy | [Python](./mean-median-mode/mean-median-mode.py) | [Notes](./mean-median-mode/mean-median-mode.notes.md) |
+| [Sample Variance &amp; Standard Deviation](https://www.tensortonic.com/problems/sample-var-std) | Easy | [Python](./sample-var-std/sample-var-std.py) | [Notes](./sample-var-std/sample-var-std.notes.md) |
+| [Bootstrap Mean &amp; Confidence Interval](https://www.tensortonic.com/problems/bootstrap-mean) | Medium | [Python](./bootstrap-mean/bootstrap-mean.py) | [Notes](./bootstrap-mean/bootstrap-mean.notes.md) |
+| [Compute Pearson Correlation Matrix](https://www.tensortonic.com/problems/pearson-correlation) | Medium | [Python](./pearson-correlation/pearson-correlation.py) | [Notes](./pearson-correlation/pearson-correlation.notes.md) |
+| [One-Sample t-Test](https://www.tensortonic.com/problems/t-test-one-sample) | Medium | [Python](./t-test-one-sample/t-test-one-sample.py) | [Notes](./t-test-one-sample/t-test-one-sample.notes.md) |
+| [Poisson Probability Mass Function &amp; Cumulative Distribution Function](https://www.tensortonic.com/problems/poisson-pmf-cdf) | Medium | [Python](./poisson-pmf-cdf/poisson-pmf-cdf.py) | [Notes](./poisson-pmf-cdf/poisson-pmf-cdf.notes.md) |
 
 ### Data Preprocessing &amp; Feature Engineering (3)
 
-| Problem | Difficulty | Code |
-| --- | --- | --- |
-| [Implement z-Score Standardization](https://www.tensortonic.com/problems/zscore-standardization) | Easy | [Python](./zscore-standardization/zscore-standardization.py) |
-| [Target Encoding](https://www.tensortonic.com/problems/target-encoding) | Easy | [Python](./target-encoding/target-encoding.py) |
-| [One-Hot Encoding (Multi-class)](https://www.tensortonic.com/problems/one-hot-encoding) | Medium | [Python](./one-hot-encoding/one-hot-encoding.py) |
+| Problem | Difficulty | Code | Notes |
+| --- | --- | --- | --- |
+| [Implement z-Score Standardization](https://www.tensortonic.com/problems/zscore-standardization) | Easy | [Python](./zscore-standardization/zscore-standardization.py) | [Notes](./zscore-standardization/zscore-standardization.notes.md) |
+| [Target Encoding](https://www.tensortonic.com/problems/target-encoding) | Easy | [Python](./target-encoding/target-encoding.py) | [Notes](./target-encoding/target-encoding.notes.md) |
+| [One-Hot Encoding (Multi-class)](https://www.tensortonic.com/problems/one-hot-encoding) | Medium | [Python](./one-hot-encoding/one-hot-encoding.py) | [Notes](./one-hot-encoding/one-hot-encoding.notes.md) |
