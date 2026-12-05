@@ -2,15 +2,16 @@
 
 ## Solutions by topic
 
-**20 solutions** · Easy → Medium → Hard within each topic.
+**21 solutions** · Easy → Medium → Hard within each topic.
 
-### Linear Algebra (7)
+### Linear Algebra (8)
 
 | Problem | Difficulty | Code |
 | --- | --- | --- |
 | [Implement Cosine Similarity](https://www.tensortonic.com/problems/cosine-similarity) | Easy | [Python](./cosine-similarity/cosine-similarity.py) |
 | [Implement Dot Product](https://www.tensortonic.com/problems/dot-product) | Easy | [Python](./dot-product/dot-product.py) |
 | [Matrix Transpose](https://www.tensortonic.com/problems/matrix-transpose) | Easy | [Python](./matrix-transpose/matrix-transpose.py) |
+| [Vector Norms](https://www.tensortonic.com/problems/la-vector-norms) | Easy | [Python](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.py) |
 | [Calculate Eigenvalues of a Matrix](https://www.tensortonic.com/problems/eigenvalues) | Medium | [Python](./eigenvalues/eigenvalues.py) |
 | [Implement Matrix Normalization](https://www.tensortonic.com/problems/matrix-normalization) | Medium | [Python](./matrix-normalization/matrix-normalization.py) |
 | [Matrix Inverse](https://www.tensortonic.com/problems/matrix-inverse) | Medium | [Python](./matrix-inverse/matrix-inverse.py) |
