@@ -60,11 +60,14 @@ def cell(text):
     return re.sub(r"([|\[\]`*\\])", lambda m: f"&#{ord(m[0])};", escaped)
 
 
-def tracked(root):
+def tracked_paths(root):
     paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode("utf-8", errors="surrogateescape")
+    return {PurePosixPath(path) for path in paths.split("\0") if path}
+
+
+def tracked(root, paths):
     found = {}
-    for raw in paths.split("\0"):
-        p = PurePosixPath(raw)
+    for p in paths:
         if p.suffix not in CODE:
             continue
         if len(p.parts) != 2 and not (
@@ -126,7 +129,8 @@ def metadata(root, slug, files):
 def render(root, readme):
     exports = native_rows(readme)
     groups = {}
-    solutions = tracked(root)
+    paths = tracked_paths(root)
+    solutions = tracked(root, paths)
     missing = sorted(exports.keys() - solutions.keys())
     if missing:
         raise ValueError("TensorTonic lists solutions with no recognized tracked code: " + ", ".join(missing))
@@ -135,14 +139,21 @@ def render(root, readme):
         title, link = exports.get(slug, (slug.replace("-", " ").replace("_", " ").title(), ""))
         links = " · ".join(f"[{CODE[p.suffix]}](./{quote(p.as_posix())})" for p in sorted(files))
         problem = f"[{cell(title)}]({link})" if link else cell(title)
-        groups.setdefault(topic, []).append((LEVELS.index(level), title.casefold(), slug, problem, links))
+        notes = {
+            candidate
+            for code in files
+            for candidate in (code.with_suffix(".notes.md"), code.with_name(f"{slug}.notes.md"))
+            if candidate in paths and (root / candidate).is_file() and not (root / candidate).is_symlink()
+        }
+        note_links = " · ".join(f"[Notes](./{quote(p.as_posix())})" for p in sorted(notes)) or "—"
+        groups.setdefault(topic, []).append((LEVELS.index(level), title.casefold(), slug, problem, links, note_links))
 
     lines = ["## Solutions by topic", "", f"**{sum(map(len, groups.values()))} solutions** · Easy → Medium → Hard within each topic.", ""]
     for topic in sorted(groups, key=lambda t: (t == "Needs metadata", ORDER.index(t) if t in ORDER else len(ORDER), t.casefold(), t)):
         rows = groups[topic]
-        lines.extend([f"### {cell(topic)} ({len(rows)})", "", "| Problem | Difficulty | Code |", "| --- | --- | --- |"])
-        for rank, _, _, problem, links in sorted(rows):
-            lines.append(f"| {problem} | {LEVELS[rank]} | {links} |")
+        lines.extend([f"### {cell(topic)} ({len(rows)})", "", "| Problem | Difficulty | Code | Notes |", "| --- | --- | --- | --- |"])
+        for rank, _, _, problem, links, note_links in sorted(rows):
+            lines.append(f"| {problem} | {LEVELS[rank]} | {links} | {note_links} |")
         lines.append("")
     if any(rank == LEVELS.index("Unverified") for rows in groups.values() for rank, *_ in rows) or "Needs metadata" in groups:
         lines.extend(["For a new export without topic or difficulty, add an `index-meta.json` file in its folder. Example: `{\"topic\": \"Linear Algebra\", \"difficulty\": \"Medium\"}`. The next push moves it into the right table.", ""])
