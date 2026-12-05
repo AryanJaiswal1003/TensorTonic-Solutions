@@ -34,6 +34,22 @@ for topic, groups in [
         for slug in slugs.split():
             SEED[slug] = (topic, difficulty)
 
+# Public Linear Algebra plan's labels; no problem text or credentials needed:
+# https://www.tensortonic.com/study-plans/math-linear-algebra
+for level, slugs in zip(LEVELS, (
+    """la-cosine-similarity la-dot-product la-euclidean-distance la-hadamard-product
+    la-linear-combination la-matrix-determinant la-matrix-multiply la-matrix-rank
+    la-matrix-trace la-matrix-transpose la-matrix-vector-multiply la-orthogonal-projection
+    la-outer-product la-solve-linear-system la-svd-components la-vector-norms la-vector-projection""",
+    """la-eigendecomposition la-gram-schmidt la-least-squares la-low-rank-approx
+    la-lu-decomposition la-mahalanobis la-pca-from-scratch""",
+    """la-cholesky la-pseudoinverse la-qr-decomposition la-rbf-kernel la-scaled-attention la-whitening""",
+)):
+    for slug in slugs.split():
+        SEED[slug] = ("Linear Algebra", level)
+
+PLAN_TOPICS = {"math-linear-algebra": "Linear Algebra"}
+
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*\Z")
 CODE = {".py": "Python", ".ipynb": "Notebook", ".sql": "SQL", ".cpp": "C++", ".cu": "CUDA", ".c": "C", ".rs": "Rust", ".js": "JavaScript", ".ts": "TypeScript"}
 URL = re.compile(r"https://(?:www\.)?tensortonic\.com/[A-Za-z0-9_/%.-]+")
@@ -49,13 +65,19 @@ def tracked(root):
     found = {}
     for raw in paths.split("\0"):
         p = PurePosixPath(raw)
-        if len(p.parts) != 2 or p.suffix not in CODE:
+        if p.suffix not in CODE:
             continue
-        slug = p.parts[0]
+        if len(p.parts) != 2 and not (
+            len(p.parts) == 4 and p.parts[0] == "study-plans" and SLUG.fullmatch(p.parts[1])
+        ):
+            continue
+        slug = p.parent.name
         if not SLUG.fullmatch(slug) or p.stem not in {slug, "solution"}:
             continue
         path = root / p
-        if path.is_file() and not path.is_symlink() and not path.parent.is_symlink():
+        if path.is_file() and not path.is_symlink() and not any(
+            (root / folder).is_symlink() for folder in p.parents
+        ):
             found.setdefault(slug, set()).add(p)
     return found
 
@@ -81,26 +103,35 @@ def native_rows(readme):
     return data
 
 
-def metadata(root, slug):
-    topic, level = SEED.get(slug, ("Needs metadata", "Unverified"))
-    override = root / slug / "index-meta.json"
-    if override.is_file() and not override.is_symlink():
+def metadata(root, slug, files):
+    folders = sorted({p.parent for p in files}, key=lambda p: (len(p.parts), p.as_posix()))
+    plans = {p.parts[1] for p in folders if p.parts[0] == "study-plans" and len(p.parts) == 3}
+    topic = PLAN_TOPICS.get(next(iter(plans)), "Needs metadata") if len(plans) == 1 else "Needs metadata"
+    topic, level = SEED.get(slug, (topic, "Unverified"))
+    for folder in folders:
+        override = root / folder / "index-meta.json"
+        if not override.is_file() or override.is_symlink():
+            continue
         try:
             data = json.loads(override.read_text(encoding="utf-8"))
             new_topic, new_level = data.get("topic", topic), data.get("difficulty", level)
             if not isinstance(new_topic, str) or not 1 <= len(new_topic.strip()) <= 100 or new_level not in LEVELS:
                 raise ValueError("use a topic and difficulty Easy, Medium, or Hard")
-            topic, level = new_topic.strip(), new_level
+            return new_topic.strip(), new_level
         except (OSError, ValueError, AttributeError) as exc:
-            print(f"Warning: ignoring invalid {slug}/index-meta.json: {exc}")
+            print(f"Warning: ignoring invalid {folder}/index-meta.json: {exc}")
     return topic, level
 
 
 def render(root, readme):
     exports = native_rows(readme)
     groups = {}
-    for slug, files in tracked(root).items():
-        topic, level = metadata(root, slug)
+    solutions = tracked(root)
+    missing = sorted(exports.keys() - solutions.keys())
+    if missing:
+        raise ValueError("TensorTonic lists solutions with no recognized tracked code: " + ", ".join(missing))
+    for slug, files in solutions.items():
+        topic, level = metadata(root, slug, files)
         title, link = exports.get(slug, (slug.replace("-", " ").replace("_", " ").title(), ""))
         links = " · ".join(f"[{CODE[p.suffix]}](./{quote(p.as_posix())})" for p in sorted(files))
         problem = f"[{cell(title)}]({link})" if link else cell(title)
@@ -113,7 +144,7 @@ def render(root, readme):
         for rank, _, _, problem, links in sorted(rows):
             lines.append(f"| {problem} | {LEVELS[rank]} | {links} |")
         lines.append("")
-    if "Needs metadata" in groups:
+    if any(rank == LEVELS.index("Unverified") for rows in groups.values() for rank, *_ in rows) or "Needs metadata" in groups:
         lines.extend(["For a new export without topic or difficulty, add an `index-meta.json` file in its folder. Example: `{\"topic\": \"Linear Algebra\", \"difficulty\": \"Medium\"}`. The next push moves it into the right table.", ""])
     return "\n".join(lines).rstrip()
 
