@@ -6,6 +6,7 @@ import re
 import subprocess
 from urllib.parse import quote, urlsplit
 
+BADGE = '<p align="center">\n  <img src="https://www.tensortonic.com/api/badge/aryanjaiswal1003.svg" alt="TensorTonic Verified Solutions" width="100%" />\n</p>'
 NATIVE_START = "<!-- tensortonic:start -->"
 NATIVE_END = "<!-- tensortonic:end -->"
 START = "<!-- solution-index:start -->"
@@ -123,13 +124,16 @@ def wrap_readme(readme, index):
             raise ValueError("README index markers are invalid; refusing to overwrite README")
         readme = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n{0,2}", "", readme, count=1, flags=re.S)
     readme = readme.replace(OPEN, "", 1).replace(CLOSE, "", 1)
-    block = f"{START}\n{index}\n\n[Open the standalone solution index](SOLUTIONS.md).\n{END}"
+    block = f"{START}\n{BADGE}\n\n{index}\n\n[Open the standalone solution index](SOLUTIONS.md).\n{END}"
     if NATIVE_START not in readme and NATIVE_END not in readme:
         return readme.rstrip() + "\n\n" + block + "\n"
     if readme.count(NATIVE_START) != 1 or readme.count(NATIVE_END) != 1 or readme.index(NATIVE_START) > readme.index(NATIVE_END):
         raise ValueError("TensorTonic sync markers are invalid; refusing to overwrite README")
     before, rest = readme.split(NATIVE_START)
     native, after = rest.split(NATIVE_END)
+    # The upstream sync can restore its copy of the badge. Render only one
+    # copy, above the foldout, and leave the exported table unchanged.
+    native = re.sub(r'<p align="center">\s*<img src="https://www\.tensortonic\.com/api/badge/aryanjaiswal1003\.svg"[^>]*>\s*</p>\r?\n', "", native, count=1)
     return before.rstrip() + "\n\n" + block + "\n\n" + OPEN + NATIVE_START + native + NATIVE_END + CLOSE + after
 
 
