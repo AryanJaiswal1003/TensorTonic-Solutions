@@ -1,0 +1,37 @@
+name: Update TensorTonic solution index
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tensortonic-index-main
+  cancel-in-progress: false
+jobs:
+  index:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Regenerate and publish the index
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin '+refs/heads/main:refs/remotes/origin/main'
+            git switch --detach refs/remotes/origin/main
+            python3 .github/tensortonic_index.py
+            git add -- README.md SOLUTIONS.md
+            if git diff --cached --quiet -- README.md SOLUTIONS.md; then
+              echo 'Solution index is already current.'
+              exit 0
+            fi
+            git commit -m 'docs: update TensorTonic solution index' -- README.md SOLUTIONS.md
+            if git push origin HEAD:refs/heads/main; then exit 0; fi
+          done
+          exit 1
