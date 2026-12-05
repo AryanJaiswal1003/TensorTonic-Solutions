@@ -7,6 +7,10 @@ This repository contains implementations for machine learning, statistics, and l
 Each directory corresponds to a problem from TensorTonic and holds code written to implement core mathematical and algorithmic concepts without relying on high-level shortcuts unless specified by the problem.
 
 <!-- solution-index:start -->
+<p align="center">
+  <img src="https://www.tensortonic.com/api/badge/aryanjaiswal1003.svg" alt="TensorTonic Verified Solutions" width="100%" />
+</p>
+
 ## Solutions by topic
 
 **20 solutions** · Easy → Medium → Hard within each topic.
@@ -58,9 +62,6 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 
 Verified machine learning implementations completed on [TensorTonic](https://www.tensortonic.com).
 
-<p align="center">
-  <img src="https://www.tensortonic.com/api/badge/aryanjaiswal1003.svg" alt="TensorTonic Verified Solutions" width="100%" />
-</p>
 
 | Problem | Description | Link |
 |---|---|---|
