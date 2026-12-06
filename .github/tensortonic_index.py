@@ -19,7 +19,7 @@ LEVELS = ["Easy", "Medium", "Hard", "Unverified"]
 SEED = {}
 for topic, groups in [
     (ORDER[0], [
-        "dot-product cosine-similarity matrix-transpose",
+        "dot-product cosine-similarity matrix-transpose euclidean-distance",
         "matrix-normalization eigenvalues matrix-inverse",
         "pca-projection",
     ]),
