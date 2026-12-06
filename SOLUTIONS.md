@@ -2,9 +2,9 @@
 
 ## Solutions by topic
 
-**27 solutions** · Easy → Medium → Hard within each topic.
+**28 solutions** · Easy → Medium → Hard within each topic.
 
-### Linear Algebra (14)
+### Linear Algebra (15)
 
 | Problem | Difficulty | Code | Notes |
 | --- | --- | --- | --- |
@@ -12,6 +12,7 @@
 | [Implement Dot Product](https://www.tensortonic.com/problems/dot-product) | Easy | [Python](./dot-product/dot-product.py) | [Notes](./dot-product/dot-product.notes.md) |
 | [Implement Euclidean Distance](https://www.tensortonic.com/problems/euclidean-distance) | Easy | [Python](./euclidean-distance/euclidean-distance.py) | [Notes](./euclidean-distance/euclidean-distance.notes.md) |
 | [Implement Manhattan Distance](https://www.tensortonic.com/problems/manhattan-distance) | Easy | [Python](./manhattan-distance/manhattan-distance.py) | [Notes](./manhattan-distance/manhattan-distance.notes.md) |
+| [Matrix Determinant](https://www.tensortonic.com/problems/la-matrix-determinant) | Easy | [Python](./study-plans/math-linear-algebra/la-matrix-determinant/la-matrix-determinant.py) | [Notes](./study-plans/math-linear-algebra/la-matrix-determinant/la-matrix-determinant.notes.md) |
 | [Matrix Multiply](https://www.tensortonic.com/problems/la-matrix-multiply) | Easy | [Python](./study-plans/math-linear-algebra/la-matrix-multiply/la-matrix-multiply.py) | [Notes](./study-plans/math-linear-algebra/la-matrix-multiply/la-matrix-multiply.notes.md) |
 | [Matrix Trace](https://www.tensortonic.com/problems/matrix-trace) | Easy | [Python](./matrix-trace/matrix-trace.py) | [Notes](./matrix-trace/matrix-trace.notes.md) |
 | [Matrix Transpose](https://www.tensortonic.com/problems/matrix-transpose) | Easy | [Python](./matrix-transpose/matrix-transpose.py) | [Notes](./matrix-transpose/matrix-transpose.notes.md) |
