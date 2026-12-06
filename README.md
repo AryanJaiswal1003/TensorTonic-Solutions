@@ -13,9 +13,9 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 
 ## Solutions by topic
 
-**23 solutions** · Easy → Medium → Hard within each topic.
+**24 solutions** · Easy → Medium → Hard within each topic.
 
-### Linear Algebra (10)
+### Linear Algebra (11)
 
 | Problem | Difficulty | Code | Notes |
 | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 | [Implement Euclidean Distance](https://www.tensortonic.com/problems/euclidean-distance) | Easy | [Python](./euclidean-distance/euclidean-distance.py) | [Notes](./euclidean-distance/euclidean-distance.notes.md) |
 | [Implement Manhattan Distance](https://www.tensortonic.com/problems/manhattan-distance) | Easy | [Python](./manhattan-distance/manhattan-distance.py) | [Notes](./manhattan-distance/manhattan-distance.notes.md) |
 | [Matrix Transpose](https://www.tensortonic.com/problems/matrix-transpose) | Easy | [Python](./matrix-transpose/matrix-transpose.py) | [Notes](./matrix-transpose/matrix-transpose.notes.md) |
+| [Matrix-Vector Multiply](https://www.tensortonic.com/problems/la-matrix-vector-multiply) | Easy | [Python](./study-plans/math-linear-algebra/la-matrix-vector-multiply/la-matrix-vector-multiply.py) | [Notes](./study-plans/math-linear-algebra/la-matrix-vector-multiply/la-matrix-vector-multiply.notes.md) |
 | [Vector Norms](https://www.tensortonic.com/problems/la-vector-norms) | Easy | [Python](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.py) | [Notes](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.notes.md) |
 | [Calculate Eigenvalues of a Matrix](https://www.tensortonic.com/problems/eigenvalues) | Medium | [Python](./eigenvalues/eigenvalues.py) | [Notes](./eigenvalues/eigenvalues.notes.md) |
 | [Implement Matrix Normalization](https://www.tensortonic.com/problems/matrix-normalization) | Medium | [Python](./matrix-normalization/matrix-normalization.py) | [Notes](./matrix-normalization/matrix-normalization.notes.md) |
@@ -65,9 +66,6 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 
 Verified machine learning implementations completed on [TensorTonic](https://www.tensortonic.com).
 
-<p align="center">
-  <img src="https://www.tensortonic.com/api/badge/aryanjaiswal1003.svg" alt="TensorTonic Verified Solutions" width="100%" />
-</p>
 
 | Problem | Description | Link |
 |---|---|---|
