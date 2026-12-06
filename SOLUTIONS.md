@@ -2,9 +2,9 @@
 
 ## Solutions by topic
 
-**26 solutions** · Easy → Medium → Hard within each topic.
+**27 solutions** · Easy → Medium → Hard within each topic.
 
-### Linear Algebra (13)
+### Linear Algebra (14)
 
 | Problem | Difficulty | Code | Notes |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@
 | [Implement Euclidean Distance](https://www.tensortonic.com/problems/euclidean-distance) | Easy | [Python](./euclidean-distance/euclidean-distance.py) | [Notes](./euclidean-distance/euclidean-distance.notes.md) |
 | [Implement Manhattan Distance](https://www.tensortonic.com/problems/manhattan-distance) | Easy | [Python](./manhattan-distance/manhattan-distance.py) | [Notes](./manhattan-distance/manhattan-distance.notes.md) |
 | [Matrix Multiply](https://www.tensortonic.com/problems/la-matrix-multiply) | Easy | [Python](./study-plans/math-linear-algebra/la-matrix-multiply/la-matrix-multiply.py) | [Notes](./study-plans/math-linear-algebra/la-matrix-multiply/la-matrix-multiply.notes.md) |
+| [Matrix Trace](https://www.tensortonic.com/problems/matrix-trace) | Easy | [Python](./matrix-trace/matrix-trace.py) | [Notes](./matrix-trace/matrix-trace.notes.md) |
 | [Matrix Transpose](https://www.tensortonic.com/problems/matrix-transpose) | Easy | [Python](./matrix-transpose/matrix-transpose.py) | [Notes](./matrix-transpose/matrix-transpose.notes.md) |
 | [Matrix-Vector Multiply](https://www.tensortonic.com/problems/la-matrix-vector-multiply) | Easy | [Python](./study-plans/math-linear-algebra/la-matrix-vector-multiply/la-matrix-vector-multiply.py) | [Notes](./study-plans/math-linear-algebra/la-matrix-vector-multiply/la-matrix-vector-multiply.notes.md) |
 | [Outer Product](https://www.tensortonic.com/problems/la-outer-product) | Easy | [Python](./study-plans/math-linear-algebra/la-outer-product/la-outer-product.py) | [Notes](./study-plans/math-linear-algebra/la-outer-product/la-outer-product.notes.md) |
@@ -45,4 +46,4 @@
 | [Target Encoding](https://www.tensortonic.com/problems/target-encoding) | Easy | [Python](./target-encoding/target-encoding.py) | [Notes](./target-encoding/target-encoding.notes.md) |
 | [One-Hot Encoding (Multi-class)](https://www.tensortonic.com/problems/one-hot-encoding) | Medium | [Python](./one-hot-encoding/one-hot-encoding.py) | [Notes](./one-hot-encoding/one-hot-encoding.notes.md) |
 
-<!-- tensortonic-public-metadata: {"manhattan-distance": ["Linear Algebra", "Easy"]} -->
+<!-- tensortonic-public-metadata: {"manhattan-distance": ["Linear Algebra", "Easy"], "matrix-trace": ["Linear Algebra", "Easy"]} -->

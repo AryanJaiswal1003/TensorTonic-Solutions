@@ -13,9 +13,9 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 
 ## Solutions by topic
 
-**26 solutions** · Easy → Medium → Hard within each topic.
+**27 solutions** · Easy → Medium → Hard within each topic.
 
-### Linear Algebra (13)
+### Linear Algebra (14)
 
 | Problem | Difficulty | Code | Notes |
 | --- | --- | --- | --- |
@@ -24,6 +24,7 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 | [Implement Euclidean Distance](https://www.tensortonic.com/problems/euclidean-distance) | Easy | [Python](./euclidean-distance/euclidean-distance.py) | [Notes](./euclidean-distance/euclidean-distance.notes.md) |
 | [Implement Manhattan Distance](https://www.tensortonic.com/problems/manhattan-distance) | Easy | [Python](./manhattan-distance/manhattan-distance.py) | [Notes](./manhattan-distance/manhattan-distance.notes.md) |
 | [Matrix Multiply](https://www.tensortonic.com/problems/la-matrix-multiply) | Easy | [Python](./study-plans/math-linear-algebra/la-matrix-multiply/la-matrix-multiply.py) | [Notes](./study-plans/math-linear-algebra/la-matrix-multiply/la-matrix-multiply.notes.md) |
+| [Matrix Trace](https://www.tensortonic.com/problems/matrix-trace) | Easy | [Python](./matrix-trace/matrix-trace.py) | [Notes](./matrix-trace/matrix-trace.notes.md) |
 | [Matrix Transpose](https://www.tensortonic.com/problems/matrix-transpose) | Easy | [Python](./matrix-transpose/matrix-transpose.py) | [Notes](./matrix-transpose/matrix-transpose.notes.md) |
 | [Matrix-Vector Multiply](https://www.tensortonic.com/problems/la-matrix-vector-multiply) | Easy | [Python](./study-plans/math-linear-algebra/la-matrix-vector-multiply/la-matrix-vector-multiply.py) | [Notes](./study-plans/math-linear-algebra/la-matrix-vector-multiply/la-matrix-vector-multiply.notes.md) |
 | [Outer Product](https://www.tensortonic.com/problems/la-outer-product) | Easy | [Python](./study-plans/math-linear-algebra/la-outer-product/la-outer-product.py) | [Notes](./study-plans/math-linear-algebra/la-outer-product/la-outer-product.notes.md) |
@@ -68,9 +69,6 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 
 Verified machine learning implementations completed on [TensorTonic](https://www.tensortonic.com).
 
-<p align="center">
-  <img src="https://www.tensortonic.com/api/badge/aryanjaiswal1003.svg" alt="TensorTonic Verified Solutions" width="100%" />
-</p>
 
 | Problem | Description | Link |
 |---|---|---|
