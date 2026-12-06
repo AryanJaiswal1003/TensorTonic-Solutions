@@ -65,9 +65,6 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 
 Verified machine learning implementations completed on [TensorTonic](https://www.tensortonic.com).
 
-<p align="center">
-  <img src="https://www.tensortonic.com/api/badge/aryanjaiswal1003.svg" alt="TensorTonic Verified Solutions" width="100%" />
-</p>
 
 | Problem | Description | Link |
 |---|---|---|
