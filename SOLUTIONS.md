@@ -4,13 +4,14 @@
 
 **23 solutions** · Easy → Medium → Hard within each topic.
 
-### Linear Algebra (9)
+### Linear Algebra (10)
 
 | Problem | Difficulty | Code | Notes |
 | --- | --- | --- | --- |
 | [Implement Cosine Similarity](https://www.tensortonic.com/problems/cosine-similarity) | Easy | [Python](./cosine-similarity/cosine-similarity.py) | [Notes](./cosine-similarity/cosine-similarity.notes.md) |
 | [Implement Dot Product](https://www.tensortonic.com/problems/dot-product) | Easy | [Python](./dot-product/dot-product.py) | [Notes](./dot-product/dot-product.notes.md) |
 | [Implement Euclidean Distance](https://www.tensortonic.com/problems/euclidean-distance) | Easy | [Python](./euclidean-distance/euclidean-distance.py) | [Notes](./euclidean-distance/euclidean-distance.notes.md) |
+| [Implement Manhattan Distance](https://www.tensortonic.com/problems/manhattan-distance) | Easy | [Python](./manhattan-distance/manhattan-distance.py) | [Notes](./manhattan-distance/manhattan-distance.notes.md) |
 | [Matrix Transpose](https://www.tensortonic.com/problems/matrix-transpose) | Easy | [Python](./matrix-transpose/matrix-transpose.py) | [Notes](./matrix-transpose/matrix-transpose.notes.md) |
 | [Vector Norms](https://www.tensortonic.com/problems/la-vector-norms) | Easy | [Python](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.py) | [Notes](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.notes.md) |
 | [Calculate Eigenvalues of a Matrix](https://www.tensortonic.com/problems/eigenvalues) | Medium | [Python](./eigenvalues/eigenvalues.py) | [Notes](./eigenvalues/eigenvalues.notes.md) |
@@ -41,10 +42,4 @@
 | [Target Encoding](https://www.tensortonic.com/problems/target-encoding) | Easy | [Python](./target-encoding/target-encoding.py) | [Notes](./target-encoding/target-encoding.notes.md) |
 | [One-Hot Encoding (Multi-class)](https://www.tensortonic.com/problems/one-hot-encoding) | Medium | [Python](./one-hot-encoding/one-hot-encoding.py) | [Notes](./one-hot-encoding/one-hot-encoding.notes.md) |
 
-### Needs metadata (1)
-
-| Problem | Difficulty | Code | Notes |
-| --- | --- | --- | --- |
-| [Implement Manhattan Distance](https://www.tensortonic.com/problems/manhattan-distance) | Unverified | [Python](./manhattan-distance/manhattan-distance.py) | [Notes](./manhattan-distance/manhattan-distance.notes.md) |
-
-For a new export without topic or difficulty, add an `index-meta.json` file in its folder. Example: `{"topic": "Linear Algebra", "difficulty": "Medium"}`. The next push moves it into the right table.
+<!-- tensortonic-public-metadata: {"manhattan-distance": ["Linear Algebra", "Easy"]} -->
