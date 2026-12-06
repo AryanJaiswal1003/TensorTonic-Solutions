@@ -2,7 +2,7 @@
 
 ## Solutions by topic
 
-**22 solutions** · Easy → Medium → Hard within each topic.
+**23 solutions** · Easy → Medium → Hard within each topic.
 
 ### Linear Algebra (9)
 
@@ -40,3 +40,11 @@
 | [Implement z-Score Standardization](https://www.tensortonic.com/problems/zscore-standardization) | Easy | [Python](./zscore-standardization/zscore-standardization.py) | [Notes](./zscore-standardization/zscore-standardization.notes.md) |
 | [Target Encoding](https://www.tensortonic.com/problems/target-encoding) | Easy | [Python](./target-encoding/target-encoding.py) | [Notes](./target-encoding/target-encoding.notes.md) |
 | [One-Hot Encoding (Multi-class)](https://www.tensortonic.com/problems/one-hot-encoding) | Medium | [Python](./one-hot-encoding/one-hot-encoding.py) | [Notes](./one-hot-encoding/one-hot-encoding.notes.md) |
+
+### Needs metadata (1)
+
+| Problem | Difficulty | Code | Notes |
+| --- | --- | --- | --- |
+| [Implement Manhattan Distance](https://www.tensortonic.com/problems/manhattan-distance) | Unverified | [Python](./manhattan-distance/manhattan-distance.py) | [Notes](./manhattan-distance/manhattan-distance.notes.md) |
+
+For a new export without topic or difficulty, add an `index-meta.json` file in its folder. Example: `{"topic": "Linear Algebra", "difficulty": "Medium"}`. The next push moves it into the right table.
