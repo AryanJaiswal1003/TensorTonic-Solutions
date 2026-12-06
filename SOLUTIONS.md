@@ -2,9 +2,9 @@
 
 ## Solutions by topic
 
-**25 solutions** · Easy → Medium → Hard within each topic.
+**26 solutions** · Easy → Medium → Hard within each topic.
 
-### Linear Algebra (12)
+### Linear Algebra (13)
 
 | Problem | Difficulty | Code | Notes |
 | --- | --- | --- | --- |
@@ -15,6 +15,7 @@
 | [Matrix Multiply](https://www.tensortonic.com/problems/la-matrix-multiply) | Easy | [Python](./study-plans/math-linear-algebra/la-matrix-multiply/la-matrix-multiply.py) | [Notes](./study-plans/math-linear-algebra/la-matrix-multiply/la-matrix-multiply.notes.md) |
 | [Matrix Transpose](https://www.tensortonic.com/problems/matrix-transpose) | Easy | [Python](./matrix-transpose/matrix-transpose.py) | [Notes](./matrix-transpose/matrix-transpose.notes.md) |
 | [Matrix-Vector Multiply](https://www.tensortonic.com/problems/la-matrix-vector-multiply) | Easy | [Python](./study-plans/math-linear-algebra/la-matrix-vector-multiply/la-matrix-vector-multiply.py) | [Notes](./study-plans/math-linear-algebra/la-matrix-vector-multiply/la-matrix-vector-multiply.notes.md) |
+| [Outer Product](https://www.tensortonic.com/problems/la-outer-product) | Easy | [Python](./study-plans/math-linear-algebra/la-outer-product/la-outer-product.py) | [Notes](./study-plans/math-linear-algebra/la-outer-product/la-outer-product.notes.md) |
 | [Vector Norms](https://www.tensortonic.com/problems/la-vector-norms) | Easy | [Python](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.py) | [Notes](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.notes.md) |
 | [Calculate Eigenvalues of a Matrix](https://www.tensortonic.com/problems/eigenvalues) | Medium | [Python](./eigenvalues/eigenvalues.py) | [Notes](./eigenvalues/eigenvalues.notes.md) |
 | [Implement Matrix Normalization](https://www.tensortonic.com/problems/matrix-normalization) | Medium | [Python](./matrix-normalization/matrix-normalization.py) | [Notes](./matrix-normalization/matrix-normalization.notes.md) |
