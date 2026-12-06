@@ -1,4 +1,5 @@
 """Index TensorTonic solution exports without changing the exported README block."""
+from concurrent.futures import ThreadPoolExecutor
 import html
 import json
 from pathlib import Path, PurePosixPath
@@ -106,11 +107,139 @@ def native_rows(readme):
     return data
 
 
-def metadata(root, slug, files):
+SOURCE = "https://www.tensortonic.com"
+LABELS = tuple(LEVELS[:3])
+LINK = re.compile(r'<link\b[^>]*\brel="canonical"[^>]*\bhref="([^"]+)"', re.I)
+HEADING = re.compile(r'<h1\b[^>]*>(.*?)</h1>', re.S | re.I)
+TAG = re.compile(r'<span\b[^>]*class="[^"]*\bmin-w-0 break-words\b[^"]*"[^>]*>([^<]+)</span>', re.S)
+DIFFICULTY = re.compile(r'<span\b[^>]*class="[^"]*\bwhitespace-nowrap\b[^"]*"[^>]*>\s*(Easy|Medium|Hard)\s*</span>', re.S)
+CACHE_MARKER = re.compile(r'^<!-- tensortonic-public-metadata: (.+) -->$', re.M)
+TOPIC_LABEL = re.compile(r"[A-Za-z0-9][A-Za-z0-9 /&+.,()_-]{0,79}\Z")
+TOPIC_ALIASES = {
+    "Probability and Statistics": "Probability & Statistics",
+    "Data Processing": "Data Preprocessing & Feature Engineering",
+    "Feature Engineering": "Data Preprocessing & Feature Engineering",
+    "Classic ML": "Classical ML",
+    "NLP": "NLP & LLMs",
+    "Transformers": "NLP & LLMs",
+    "Activation Functions": "Neural Networks",
+}
+MAX_PAGE_BYTES = 2_000_000
+MAX_LOOKUPS = 32
+# Verified on the public problem page; do not regress if the first CI fetch is down.
+BOOTSTRAP = {"manhattan-distance": ("Linear Algebra", "Easy")}
+
+
+def download_public(path):
+    # HTTPS only, never follow a redirect, never send credentials.
+    result = subprocess.run(
+        ["curl", "--disable", "--fail", "--silent", "--show-error", "--proto", "=https",
+         "--connect-timeout", "10", "--max-time", "15", "--max-filesize", str(MAX_PAGE_BYTES),
+         "--header", "Accept: text/html", SOURCE + path],
+        capture_output=True, timeout=17,
+    )
+    return result.stdout.decode("utf-8", errors="replace") if result.returncode == 0 else ""
+
+
+def parse_public_problem(page, slug, preferred_topic):
+    # Only badges visibly rendered beside this problem's H1 are eligible.
+    # Related problems and embedded JavaScript data are not metadata sources.
+    canonical = LINK.search(page)
+    heading = HEADING.search(page)
+    if not canonical or urlsplit(html.unescape(canonical[1])).path != f"/problems/{slug}" or not heading:
+        return None
+    header = page[heading.end():heading.end() + 10000].split('<div class="border-b border-border"', 1)[0]
+    if '<script' in header:
+        header = header.split('<script', 1)[0]
+    levels = set(DIFFICULTY.findall(header))
+    labels = [html.unescape(tag).strip() for tag in TAG.findall(header)]
+    tags = [TOPIC_ALIASES.get(tag, tag) for tag in labels if TOPIC_LABEL.fullmatch(tag)]
+    if len(levels) != 1 or not tags:
+        return None
+    topic = preferred_topic if preferred_topic in tags else tags[0]
+    return topic, levels.pop()
+
+
+def read_cache(root):
+    previous = root / "SOLUTIONS.md"
+    if not previous.is_file() or previous.is_symlink():
+        return {}
+    match = CACHE_MARKER.search(previous.read_text(encoding="utf-8"))
+    if not match:
+        return {}
+    try:
+        data = json.loads(match[1])
+    except ValueError:
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {
+        slug: tuple(values)
+        for slug, values in data.items()
+        if SLUG.fullmatch(slug) and isinstance(values, list) and len(values) == 2
+        and isinstance(values[0], str) and TOPIC_LABEL.fullmatch(values[0])
+        and "--" not in values[0] and values[1] in LABELS
+    }
+
+
+def public_metadata(slug, preferred_topic, plans):
+    try:
+        page = download_public("/problems/" + slug)
+        result = parse_public_problem(page, slug, preferred_topic)
+        if result and "--" not in result[0]:
+            return result
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        pass
+    # A paywalled exercise may still have public metadata on its study plan.
+    for plan in sorted(plans)[:2]:
+        try:
+            page = download_public("/study-plans/" + plan)
+            heading = HEADING.search(page)
+            if not heading:
+                continue
+            card = re.search(r'<a\b[^>]+\bhref="/problems/' + re.escape(slug) + r'(?:\?[^"]*)?"[^>]*>(.*?)</a>', page, re.S)
+            if not card:
+                continue
+            badges = re.findall(r'>\s*(Easy|Medium|Hard)\s*</(?:span|div)>', card[1])
+            topic = PLAN_TOPICS.get(plan) or html.unescape(re.sub(r"<[^>]+>", "", heading[1])).strip()
+            if len(set(badges)) == 1 and TOPIC_LABEL.fullmatch(topic) and "--" not in topic:
+                return topic, badges[0]
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            continue
+    print(f"Could not verify public TensorTonic metadata for {slug}.")
+    return None
+
+
+def plan_ids(files):
+    return {p.parts[1] for p in files if len(p.parts) == 4 and p.parts[0] == "study-plans"}
+
+
+def refresh_public(root, solutions, exports):
+    cache = {slug: item for slug, item in read_cache(root).items() if slug in solutions}
+    jobs = []
+    for slug, files in sorted(solutions.items()):
+        if slug in cache or slug in SEED or (slug not in exports and not plan_ids(files)):
+            continue
+        topic, level = metadata(root, slug, files, {})
+        if topic != "Needs metadata" and level in LABELS:
+            continue
+        jobs.append((slug, topic, plan_ids(files)))
+    if len(jobs) > MAX_LOOKUPS:
+        print(f"Deferring {len(jobs) - MAX_LOOKUPS} metadata lookups to a future run.")
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        work = [(slug, pool.submit(public_metadata, slug, topic, plans)) for slug, topic, plans in jobs[:MAX_LOOKUPS]]
+        for slug, future in work:
+            item = future.result() or BOOTSTRAP.get(slug)
+            if item:
+                cache[slug] = item
+    return cache
+
+
+def metadata(root, slug, files, public):
     folders = sorted({p.parent for p in files}, key=lambda p: (len(p.parts), p.as_posix()))
-    plans = {p.parts[1] for p in folders if p.parts[0] == "study-plans" and len(p.parts) == 3}
+    plans = plan_ids(files)
     topic = PLAN_TOPICS.get(next(iter(plans)), "Needs metadata") if len(plans) == 1 else "Needs metadata"
-    topic, level = SEED.get(slug, (topic, "Unverified"))
+    topic, level = public.get(slug, SEED.get(slug, (topic, "Unverified")))
     for folder in folders:
         override = root / folder / "index-meta.json"
         if not override.is_file() or override.is_symlink():
@@ -134,8 +263,9 @@ def render(root, readme):
     missing = sorted(exports.keys() - solutions.keys())
     if missing:
         raise ValueError("TensorTonic lists solutions with no recognized tracked code: " + ", ".join(missing))
+    public = refresh_public(root, solutions, exports)
     for slug, files in solutions.items():
-        topic, level = metadata(root, slug, files)
+        topic, level = metadata(root, slug, files, public)
         title, link = exports.get(slug, (slug.replace("-", " ").replace("_", " ").title(), ""))
         links = " · ".join(f"[{CODE[p.suffix]}](./{quote(p.as_posix())})" for p in sorted(files))
         problem = f"[{cell(title)}]({link})" if link else cell(title)
@@ -156,8 +286,8 @@ def render(root, readme):
             lines.append(f"| {problem} | {LEVELS[rank]} | {links} | {note_links} |")
         lines.append("")
     if any(rank == LEVELS.index("Unverified") for rows in groups.values() for rank, *_ in rows) or "Needs metadata" in groups:
-        lines.extend(["For a new export without topic or difficulty, add an `index-meta.json` file in its folder. Example: `{\"topic\": \"Linear Algebra\", \"difficulty\": \"Medium\"}`. The next push moves it into the right table.", ""])
-    return "\n".join(lines).rstrip()
+        lines.extend(["If TensorTonic does not publish readable metadata for an export, add an `index-meta.json` file in its folder. Example: `{\"topic\": \"Linear Algebra\", \"difficulty\": \"Medium\"}`. The next push moves it into the right table.", ""])
+    return "\n".join(lines).rstrip(), public
 
 
 def wrap_readme(readme, index):
@@ -191,10 +321,12 @@ def main():
     root = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
     path = root / "README.md"
     readme = path.read_bytes().decode("utf-8") if path.exists() else "# TensorTonic Solutions\n"
-    index = render(root, readme)
+    index, public = render(root, readme)
     new_readme = wrap_readme(readme, index)
     write(path, new_readme)
-    write(root / "SOLUTIONS.md", "# TensorTonic solution index\n\n" + index + "\n")
+    cache = json.dumps(public, sort_keys=True, ensure_ascii=True)
+    write(root / "SOLUTIONS.md", "# TensorTonic solution index\n\n" + index
+          + f"\n\n<!-- tensortonic-public-metadata: {cache} -->\n")
 
 
 if __name__ == "__main__":

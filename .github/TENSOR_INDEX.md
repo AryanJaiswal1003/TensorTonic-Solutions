@@ -1,11 +1,11 @@
 # TensorTonic index maintenance
 
-GitHub Actions regenerates the categorized README and [SOLUTIONS.md](../SOLUTIONS.md) after a push to main. The dashboard stays visible above the index, while the original sync table stays in its dropdown. No solutions move.
+GitHub Actions builds the categorized README and [SOLUTIONS.md](../SOLUTIONS.md) after pushes to main. It keeps the dashboard above the index and leaves the native export table in its dropdown. Existing solution files are not moved.
 
-The generator recognizes both `<problem>/<problem>.py` and `study-plans/<plan>/<problem>/<problem>.py` exports (and supported non-Python formats), and combines duplicate paths for the same slug into one row. The Linear Algebra study plan uses TensorTonic's published difficulty labels.
+Both root-level and study-plan solution folders are recognized. The index uses an explicit `index-meta.json` override when present, then previously verified labels and curated entries. For a new TensorTonic export it checks the topic and difficulty badges on the public problem page, with a public study-plan listing as a fallback for study-plan exports. Only labels are used, never problem text, paid content, or a login. Verified labels are saved in a hidden comment in SOLUTIONS.md so a temporary site failure won't undo them.
 
-Other problems whose topic or difficulty is unknown are still shown as **Unverified**. To override the fallback, add an `index-meta.json` next to the solution:
+Rows are sorted Easy → Medium → Hard within each topic. Problems whose labels cannot be verified are kept visible rather than guessed. They can be resolved on a later run or overridden by adding an `index-meta.json` beside the solution:
 
     {"topic":"Linear Algebra","difficulty":"Medium"}
 
-Use Easy, Medium, or Hard. The workflow doesn't sign in to or fetch TensorTonic. If a sync row has no recognized tracked code, the Action fails with the problem slug instead of silently omitting the solution.
+Use Easy, Medium, or Hard. A native sync row with no recognized tracked code fails the Action with the missing problem slug instead of silently dropping it.
