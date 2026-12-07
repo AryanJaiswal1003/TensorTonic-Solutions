@@ -2,9 +2,9 @@
 
 ## Solutions by topic
 
-**31 solutions** · Easy → Medium → Hard within each topic.
+**32 solutions** · Easy → Medium → Hard within each topic.
 
-### Linear Algebra (18)
+### Linear Algebra (19)
 
 | Problem | Difficulty | Code | Notes |
 | --- | --- | --- | --- |
@@ -20,6 +20,7 @@
 | [Orthogonal Projection Matrix](https://www.tensortonic.com/problems/la-orthogonal-projection) | Easy | [Python](./study-plans/math-linear-algebra/la-orthogonal-projection/la-orthogonal-projection.py) | [Notes](./study-plans/math-linear-algebra/la-orthogonal-projection/la-orthogonal-projection.notes.md) |
 | [Outer Product](https://www.tensortonic.com/problems/la-outer-product) | Easy | [Python](./study-plans/math-linear-algebra/la-outer-product/la-outer-product.py) | [Notes](./study-plans/math-linear-algebra/la-outer-product/la-outer-product.notes.md) |
 | [Solve Linear System](https://www.tensortonic.com/problems/la-solve-linear-system) | Easy | [Python](./study-plans/math-linear-algebra/la-solve-linear-system/la-solve-linear-system.py) | [Notes](./study-plans/math-linear-algebra/la-solve-linear-system/la-solve-linear-system.notes.md) |
+| [SVD Components](https://www.tensortonic.com/problems/la-svd-components) | Easy | [Python](./study-plans/math-linear-algebra/la-svd-components/la-svd-components.py) | [Notes](./study-plans/math-linear-algebra/la-svd-components/la-svd-components.notes.md) |
 | [Vector Norms](https://www.tensortonic.com/problems/la-vector-norms) | Easy | [Python](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.py) | [Notes](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.notes.md) |
 | [Vector Projection](https://www.tensortonic.com/problems/la-vector-projection) | Easy | [Python](./study-plans/math-linear-algebra/la-vector-projection/la-vector-projection.py) | [Notes](./study-plans/math-linear-algebra/la-vector-projection/la-vector-projection.notes.md) |
 | [Calculate Eigenvalues of a Matrix](https://www.tensortonic.com/problems/eigenvalues) | Medium | [Python](./eigenvalues/eigenvalues.py) | [Notes](./eigenvalues/eigenvalues.notes.md) |
