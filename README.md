@@ -13,9 +13,9 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 
 ## Solutions by topic
 
-**30 solutions** · Easy → Medium → Hard within each topic.
+**31 solutions** · Easy → Medium → Hard within each topic.
 
-### Linear Algebra (17)
+### Linear Algebra (18)
 
 | Problem | Difficulty | Code | Notes |
 | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 | [Matrix Trace](https://www.tensortonic.com/problems/matrix-trace) | Easy | [Python](./matrix-trace/matrix-trace.py) | [Notes](./matrix-trace/matrix-trace.notes.md) |
 | [Matrix Transpose](https://www.tensortonic.com/problems/matrix-transpose) | Easy | [Python](./matrix-transpose/matrix-transpose.py) | [Notes](./matrix-transpose/matrix-transpose.notes.md) |
 | [Matrix-Vector Multiply](https://www.tensortonic.com/problems/la-matrix-vector-multiply) | Easy | [Python](./study-plans/math-linear-algebra/la-matrix-vector-multiply/la-matrix-vector-multiply.py) | [Notes](./study-plans/math-linear-algebra/la-matrix-vector-multiply/la-matrix-vector-multiply.notes.md) |
+| [Orthogonal Projection Matrix](https://www.tensortonic.com/problems/la-orthogonal-projection) | Easy | [Python](./study-plans/math-linear-algebra/la-orthogonal-projection/la-orthogonal-projection.py) | [Notes](./study-plans/math-linear-algebra/la-orthogonal-projection/la-orthogonal-projection.notes.md) |
 | [Outer Product](https://www.tensortonic.com/problems/la-outer-product) | Easy | [Python](./study-plans/math-linear-algebra/la-outer-product/la-outer-product.py) | [Notes](./study-plans/math-linear-algebra/la-outer-product/la-outer-product.notes.md) |
 | [Solve Linear System](https://www.tensortonic.com/problems/la-solve-linear-system) | Easy | [Python](./study-plans/math-linear-algebra/la-solve-linear-system/la-solve-linear-system.py) | [Notes](./study-plans/math-linear-algebra/la-solve-linear-system/la-solve-linear-system.notes.md) |
 | [Vector Norms](https://www.tensortonic.com/problems/la-vector-norms) | Easy | [Python](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.py) | [Notes](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.notes.md) |
@@ -72,9 +73,6 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 
 Verified machine learning implementations completed on [TensorTonic](https://www.tensortonic.com).
 
-<p align="center">
-  <img src="https://www.tensortonic.com/api/badge/aryanjaiswal1003.svg" alt="TensorTonic Verified Solutions" width="100%" />
-</p>
 
 | Problem | Description | Link |
 |---|---|---|
