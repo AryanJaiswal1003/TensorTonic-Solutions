@@ -13,9 +13,9 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 
 ## Solutions by topic
 
-**32 solutions** · Easy → Medium → Hard within each topic.
+**33 solutions** · Easy → Medium → Hard within each topic.
 
-### Linear Algebra (19)
+### Linear Algebra (20)
 
 | Problem | Difficulty | Code | Notes |
 | --- | --- | --- | --- |
@@ -35,6 +35,7 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 | [Vector Norms](https://www.tensortonic.com/problems/la-vector-norms) | Easy | [Python](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.py) | [Notes](./study-plans/math-linear-algebra/la-vector-norms/la-vector-norms.notes.md) |
 | [Vector Projection](https://www.tensortonic.com/problems/la-vector-projection) | Easy | [Python](./study-plans/math-linear-algebra/la-vector-projection/la-vector-projection.py) | [Notes](./study-plans/math-linear-algebra/la-vector-projection/la-vector-projection.notes.md) |
 | [Calculate Eigenvalues of a Matrix](https://www.tensortonic.com/problems/eigenvalues) | Medium | [Python](./eigenvalues/eigenvalues.py) | [Notes](./eigenvalues/eigenvalues.notes.md) |
+| [Gram-Schmidt Orthogonalization](https://www.tensortonic.com/problems/la-gram-schmidt) | Medium | [Python](./study-plans/math-linear-algebra/la-gram-schmidt/la-gram-schmidt.py) | [Notes](./study-plans/math-linear-algebra/la-gram-schmidt/la-gram-schmidt.notes.md) |
 | [Implement Matrix Normalization](https://www.tensortonic.com/problems/matrix-normalization) | Medium | [Python](./matrix-normalization/matrix-normalization.py) | [Notes](./matrix-normalization/matrix-normalization.notes.md) |
 | [Matrix Inverse](https://www.tensortonic.com/problems/matrix-inverse) | Medium | [Python](./matrix-inverse/matrix-inverse.py) | [Notes](./matrix-inverse/matrix-inverse.notes.md) |
 | [PCA Projection](https://www.tensortonic.com/problems/pca-projection) | Hard | [Python](./pca-projection/pca-projection.py) | [Notes](./pca-projection/pca-projection.notes.md) |
@@ -74,9 +75,6 @@ Each directory corresponds to a problem from TensorTonic and holds code written 
 
 Verified machine learning implementations completed on [TensorTonic](https://www.tensortonic.com).
 
-<p align="center">
-  <img src="https://www.tensortonic.com/api/badge/aryanjaiswal1003.svg" alt="TensorTonic Verified Solutions" width="100%" />
-</p>
 
 | Problem | Description | Link |
 |---|---|---|
